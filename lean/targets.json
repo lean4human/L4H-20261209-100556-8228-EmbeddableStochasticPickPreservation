@@ -24,6 +24,30 @@
           "value": "可嵌入性表示一个随机矩阵可以作为连续时间马尔可夫链在单位时间上的转移矩阵。本题问分数次幂保持可嵌入性的现象能在多大程度上推广到 Pick 函数演算。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 the only matrix fulfills the input and output predicates. The shifted determinant includes t=0. The positive-axis test uses x>0 and the measure assigns no mass to the endpoint t=0.",
+        "correspondence": {
+          "conclusion": "Every admissible input and function yield an embeddable image, with the same stochastic and generator conditions as for the input matrix. The frozen proposition records the affirmative direction of the authors’ question.",
+          "correspondence": "At z=i the scalar kernel is i, so the represented measure has finite total mass. Real shifted unit determinants express spectral avoidance of the cut. The resolvent kernel is integrated entry by entry.",
+          "definitions": "Remark 3.28 gives the real generator definition of embeddability. Definition 2.7, Lemma 2.8 and Remark 2.9 provide the slit-domain Pick class and its scalar and matrix integral formulas.",
+          "hypotheses": "The matrix is real and square, is embeddable, and has complex spectrum in the Pick domain. The represented Pick function has a finite nonnegative measure concentrated on the positive axis and takes strictly positive values there.",
+          "reviewer": "site-review-mXOVhksV4bXlVYDHVoQtdPYF19P3Bt7SU8LiC5sDy_o",
+          "scope": "This target covers Table 2 row 13. Row 7 concerns semipositivity, row 12 concerns strong infinite divisibility, and the question after Observation 3.33 concerns nonnegativity of Schur complements.",
+          "source_statement": "Johnson, Mondal, and Tsatsomeros ask the general Pick preservation question in §1, p. 2, and list embeddable stochastic matrices as row 13 of Table 2, p. 22, with the Pick column marked Open."
+        },
+        "dependencies": "The target uses the matrix exponential, the nonsingular matrix inverse, and the real Bochner integral from Mathlib. The correspondence invokes the finite-measure representation and functional calculus in Lemma 2.8 and Remark 2.9.",
+        "domains": "The quantifiers range over real square matrices on Fin n for every natural n, real a and nonnegative b, and Borel measures on ℝ concentrated on (0,∞) with finite mass.",
+        "evidence": {
+          "audit_sha256": "42006dcc3c1ae204c8448b5d4799f0a5af894ccd191b449d30a0d14759428da9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "087726981ac5ef1a2a37d9c9d053d66afa89ec2a665ac070d213feac2dfde665"
+        },
+        "nonvacuity": "The identity matrix and f(z)=z satisfy the premises. A time-one exponential of the four-state absorbing generator with f(z)=2z/(1+z) also satisfies the premises and exhibits failure of preservation.",
+        "preparer": "site-publication-24ede86f733f769716fa0bf58ac086246954989b",
+        "reviewer": "site-review-mXOVhksV4bXlVYDHVoQtdPYF19P3Bt7SU8LiC5sDy_o",
+        "source_sha256": "2e787ddc676ed40c7a4bee28a883cd9958f6294e206949c6881de91bb17bbc25",
+        "target_digest": "51521d32f24746dcfebd17770bf59bafa7c55b0e978caba952a3dda740b951a5"
+      },
       "source": {
         "authors": [
           "Charles R. Johnson",
@@ -36,7 +60,7 @@
         "revision": "24ede86f733f769716fa0bf58ac086246954989b",
         "sha256": "2e787ddc676ed40c7a4bee28a883cd9958f6294e206949c6881de91bb17bbc25"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "51521d32f24746dcfebd17770bf59bafa7c55b0e978caba952a3dda740b951a5"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 the class contains precisely the matrix [1] and its witnessing generator is [0]. At n=0 there is one empty matrix, with determinant one and vacuous row conditions.",
+      "clause": "stochastic-embeddability",
+      "conclusion": "The equation NormedSpace.exp B = A requires A to be the time-one transition matrix for the stated generator. The same predicate defines the input and output classes.",
+      "definitions": "The first conjunct is entrywise nonnegativity and unit row sums. Over ℝ a unit determinant means nonsingular. The existential matrix B is essentially nonnegative and annihilates the all-ones vector.",
+      "dependencies": "Mathlib provides finite matrix multiplication, real units, and the normed-algebra exponential. Remark 3.28 identifies the generator form, and §2.4 gives its exponential series.",
+      "hypotheses": "The off-diagonal sign assumption applies only when the two indices are distinct. The zero row sums force each diagonal entry of B to be the negative sum of its off-diagonal row.",
+      "nonvacuity": "The identity matrix satisfies the definition in every size via the zero generator. For example any two-state generator with positive rates gives a nonidentity embeddable input.",
+      "quantifiers": "For each real matrix on Fin n the entry test ranges over all ordered pairs, and the two row sums are tested at every row. A single real matrix B must satisfy all generator conditions together.",
+      "scope_and_credit": "Remark 3.28 on p. 17 attributes the generator characterization to Kingman [24]. Theorem 3.29 supplies an equivalent formulation by stochastic roots, which describes the same class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero measure is admissible and gives affine functions with nonnegative slope. The almost-everywhere restriction excludes mass at 0, and the integral may still use measures accumulating at 0.",
+      "clause": "pick-representation",
+      "conclusion": "Each admissible triple gives the displayed scalar expression. On compact subsets of the slit domain the kernel extends continuously in t to zero and infinity and is uniformly bounded in t, giving an analytic continuation with the Pick sign.",
+      "definitions": "The Bochner integral on the positive real axis is the real restriction of the scalar Pick representation in Lemma 2.8. Lean measures are nonnegative, and concentration is the almost-everywhere condition.",
+      "dependencies": "Definition 2.7 and Lemma 2.8 on p. 7 connect the analytic sign condition to the integral. Mathlib provides Borel measures, almost-everywhere predicates, and Bochner integration.",
+      "hypotheses": "The total mass may be any finite nonnegative number. At z=i the complex kernel is i at every t, so a finite represented value requires finite mass.",
+      "nonvacuity": "The function f(z)=z uses a=0, b=1 and the zero measure. The function 2z/(1+z) uses a=1, b=0 and unit mass at 1.",
+      "quantifiers": "Every real a and nonnegative real b is quantified, along with every finite measure on ℝ that gives full measure to (0,∞). Thus general and finitely supported measures both occur.",
+      "scope_and_credit": "The representation is Lemma 2.8 in Johnson, Mondal, and Tsatsomeros, citing their reference [9]. The source-to-Lean audit justifies using scalar data in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar test excludes x=0. In particular the identity f(z)=z passes the test although its limit at zero is zero. Positive constants also pass the test.",
+      "clause": "positive-axis",
+      "conclusion": "The hypothesis admits precisely the represented functions whose scalar values are positive throughout (0,∞). The assumption makes the same functional calculus applicable to each matrix in the domain.",
+      "definitions": "The test uses the scalar restriction a+b x plus the integral of (t x−1)/(t+x). Since t and x are positive, its denominator is strictly positive.",
+      "dependencies": "Definition 2.7 and Lemma 2.8 supply the scalar function. Theorems 3.2 and 3.16 explicitly use positivity on (0,∞) for preservation questions.",
+      "hypotheses": "The target demands strict positivity on the open positive ray. The preceding representation assumptions supply a Pick function, and its positive-axis positivity is a separate premise.",
+      "nonvacuity": "Both f(z)=z and f(z)=2z/(1+z) satisfy the positivity condition. For the latter, numerator and denominator are positive on the entire test domain.",
+      "quantifiers": "The implication is checked at every strictly positive real x for the same parameters a, b and μ. The subsequent matrix quantifiers preserve that choice of function.",
+      "scope_and_credit": "Table 2 names the Pick class without restating its hypotheses in row 13. The frozen statement spells out the positive-axis convention used in the paper’s preservation results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonreal eigenvalues are allowed, including eigenvalues with negative real part away from the cut. The empty matrix has empty spectrum and determinant one.",
+      "clause": "spectral-domain",
+      "conclusion": "The premise is equivalent to the complex spectrum being contained in ℂ ∖ (−∞,0]. The inverse in the resolvent therefore denotes an actual inverse for all t in the integration domain.",
+      "definitions": "A real square matrix and its complexification have the same determinant under scalar extension. The scalar −t is an eigenvalue exactly when the determinant of A+tI vanishes.",
+      "dependencies": "The determinant test uses real field units and the eigenvalue criterion for the complexification. Remark 2.9 requires the input spectrum to lie in the domain D of Definition 2.7.",
+      "hypotheses": "The quantified shifts avoid the whole ray (−∞,0], including zero. Nonsingularity of A is already part of embeddability and covers the t=0 instance.",
+      "nonvacuity": "For A=I all the shifts are invertible, since their diagonal entries are 1+t. Upper triangular matrices with positive diagonal give a further family of examples.",
+      "quantifiers": "The target checks the determinant for each nonnegative real t for every chosen input A and every size n. Thus each point of the removed nonpositive real ray is tested.",
+      "scope_and_credit": "The paper places this domain condition in Remark 2.9 on p. 7. In the frozen English statement the missing backslash before mathbb is a typesetting error, and the determinant sentence fixes its mathematical interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "As t tends to zero the kernel tends to −A⁻¹. As t tends to infinity, dividing the equivalent product (tA−I)(A+tI)⁻¹ by the common scalar t in its two factors gives the limit A.",
+      "clause": "matrix-functional-calculus",
+      "conclusion": "Adding aI and bA to the integrated entries gives exactly the real matrix in Remark 2.9. Real coordinates are preserved because the input and coefficient data are real.",
+      "definitions": "The matrix kernel is tI−(1+t²)(A+tI)⁻¹. Multiplying by the shifted matrix gives tA−I, which is the matrix form of the scalar kernel in Lemma 2.8.",
+      "dependencies": "Remark 2.9 on p. 7 derives the formula from Lemma 2.8 and the algebra of matrix functions in Theorem 2.6. Mathlib supplies the matrix inverse and componentwise Bochner integral.",
+      "hypotheses": "Since every nonnegative shift is invertible, the kernel is continuous at every finite nonnegative t. Its limit at infinity is A, so its entries are bounded and integrable against the finite measure.",
+      "nonvacuity": "For the zero measure the image is aI+bA. For one atom of weight one at 1 with a=1, b=0 the formula gives 2I−2(A+I)⁻¹.",
+      "quantifiers": "For each size and input A, the same a, b and μ define the image. The integral is evaluated for every ordered pair of indices of the output matrix.",
+      "scope_and_credit": "The formula is the authors’ functional calculus. The four-state counterexample uses a special case of this calculus and is credited separately to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extension to n=0 creates a true instance because both input and image are the unique empty matrix. At n=1 a positive function can map [1] to a different scalar, while normalized functions fix it.",
+      "clause": "preservation-proposition",
+      "conclusion": "The affirmative preservation proposition asks for embeddability of f[A] for every admissible pair. A single admissible pair whose image has a negative entry proves the negation.",
+      "definitions": "The output class is the identical generator-based class of real nonsingular row-stochastic matrices used for the input. The output uses the entered triple and the given A.",
+      "dependencies": "The same EmbeddablePickMatrix predicate is applied twice, and embeddablePickImage refers to the integrated Remark 2.9 kernel. The admission proposition treats the question independently of its disproof.",
+      "hypotheses": "The positive-axis condition and the slit-domain condition constrain the function and matrix respectively. Row 13 states no f(1)=1 condition. The witness with f(1)=1 also covers that natural normalization.",
+      "nonvacuity": "The pair A=I and f(z)=z meets the premises. The normalized function 2z/(1+z) and the time-one exponential of the four-state generator supply premises with a non-embeddable image.",
+      "quantifiers": "The proposition universally quantifies over the represented positive Pick function, the natural matrix size, and every real square input. Embeddability and the spectral condition are premises.",
+      "scope_and_credit": "Johnson, Mondal, and Tsatsomeros pose the general question on p. 2 and mark row 13 Open on p. 22. The adjacent Yes concerns fractional powers. The entrywise-negative witness is a separate TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "087726981ac5ef1a2a37d9c9d053d66afa89ec2a665ac070d213feac2dfde665",
+  "repository": "lean4human/L4H-20261209-100556-8228-EmbeddableStochasticPickPreservation",
+  "reviewer_operation": "site-review-mXOVhksV4bXlVYDHVoQtdPYF19P3Bt7SU8LiC5sDy_o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The byline and date of arXiv:2609.06298v1 identify the authors and fixed version. The displayed preservation question on p. 2, Table 2 row 13 and its note on p. 22, and Remark 3.28 on p. 17 determine the target class and affirmative direction. The positive-axis interpretation is explicit in Theorems 3.2 and 3.16. Definition 2.7, Lemma 2.8 and Remark 2.9 on p. 7 give the Pick function, the integral parameters, the spectral domain, and the output formula. The audit covers all of these conditions and the output embeddability requirement. The two missing LaTeX backslashes in the frozen English statement are identified by the equivalent determinant condition, the generator description and the paper. The fractional-power column is a distinct result. Kingman is credited for the generator characterization and TrureTuring contributors for the later counterexample.",
+  "source_digest": "2e787ddc676ed40c7a4bee28a883cd9958f6294e206949c6881de91bb17bbc25",
+  "target_id": "proposition"
+}

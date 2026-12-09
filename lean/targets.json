@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-100556-8228-EmbeddableStochasticPickPreservation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a real square row-stochastic matrix, so its entries are nonnegative and each row sums to $1$. Call $A$ embeddable if it is nonsingular and $A=exp(B)$ for a real matrix $B$ whose off-diagonal entries are nonnegative and whose row sums are zero.\n\nSuppose that $A$ is embeddable and that its complex spectrum lies in $D=mathbb C\\setminus(-\\infty,0]$. For every Pick function $f$ on $D$ that is positive on $(0,\\infty)$, must the matrix value $f[A]$ also be embeddable?",
+          "title": "Preservation of embeddable stochastic matrices by Pick functions",
+          "value": "Embeddability means that a stochastic matrix is the time-one transition matrix of a continuous-time Markov chain. The question asks how far the preservation of embeddability under fractional powers extends within the Pick functional calculus."
+        },
+        "zh": {
+          "statement": "设 $A$ 是实方阵，所有矩阵元非负且每行之和为 $1$，即 $A$ 是行随机矩阵。若 $A$ 非奇异，且存在实矩阵 $B$ 使得 $A=\\exp(B)$，其中 $B$ 的非对角元非负、每行之和为零，则称 $A$ 可嵌入。\n\n设 $A$ 可嵌入且其复谱包含于 $D=\\mathbb C\\setminus(-\\infty,0]$。对每个定义在 $D$ 上且在 $(0,\\infty)$ 上取正值的 Pick 函数 $f$，矩阵函数值 $f[A]$ 是否也可嵌入？",
+          "title": "Pick 函数是否保持随机矩阵的可嵌入性",
+          "value": "可嵌入性表示一个随机矩阵可以作为连续时间马尔可夫链在单位时间上的转移矩阵。本题问分数次幂保持可嵌入性的现象能在多大程度上推广到 Pick 函数演算。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Charles R. Johnson",
+          "Samir Mondal",
+          "Michael J. Tsatsomeros"
+        ],
+        "locator": "Conclusion, Table 2, row 13 and table note, p. 22. See §1, p. 2 for the general Pick preservation question, §2.3, Definition 2.7, Lemma 2.8 and Remark 2.9, p. 7 for the calculus, and §3.1.4, Remark 3.28, p. 17 for embeddability.",
+        "path": "README.md",
+        "prior_credit": "Johnson, Mondal, and Tsatsomeros list this preservation question as open in the fixed preprint. Their Remark 3.28 credits Kingman for the generator characterization. TrureTuring contributors provide a counterexample using a four-state Markov generator and the Pick function f(z)=2z/(1+z), with f(1)=1. The (1,4) entry of f[A] is negative. The cited Lean declaration refutes the restriction to upper-triangular inputs with positive diagonal and finite atomic measures, which provides a counterexample to the general claim.",
+        "revision": "24ede86f733f769716fa0bf58ac086246954989b",
+        "sha256": "2e787ddc676ed40c7a4bee28a883cd9958f6294e206949c6881de91bb17bbc25"
+      },
+      "state": "preparing",
+      "target_digest": "51521d32f24746dcfebd17770bf59bafa7c55b0e978caba952a3dda740b951a5"
+    }
+  }
 }

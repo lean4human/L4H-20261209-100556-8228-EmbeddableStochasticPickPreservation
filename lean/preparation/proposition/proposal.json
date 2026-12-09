@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a real square row-stochastic matrix, so its entries are nonnegative and each row sums to $1$. Call $A$ embeddable if it is nonsingular and $A=exp(B)$ for a real matrix $B$ whose off-diagonal entries are nonnegative and whose row sums are zero.",
+      "id": "stochastic-embeddability",
+      "lean_fragment": "def EmbeddablePickMatrix {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ((∀ i j, 0 ≤ A i j) ∧ ∀ i, ∑ j, A i j = 1) ∧ IsUnit A.det ∧\n    ∃ B : Matrix (Fin n) (Fin n) ℝ,\n      (∀ i j, i ≠ j → 0 ≤ B i j) ∧\n      (∀ i, ∑ j, B i j = 0) ∧ NormedSpace.exp B = A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here a Pick function is analytic on $D$ and satisfies $\\operatorname{Im} f(z)\\,\\operatorname{Im} z\\ge 0$ there. The positivity condition is $f(x)>0$ for every real $x>0$. By Lemma 2.8, the Lean target uses the representation\n$$\nf(z)=a+bz+\\int_{(0,\\infty)}\\frac{tz-1}{t+z}\\,d\\mu(t),\n$$\nwhere $a\\in\\mathbb R$, $b\\ge0$ and $\\mu$ is a finite nonnegative Borel measure on $(0,\\infty)$. For $z=i$ the kernel is $i$, so convergence there gives finite mass.",
+      "id": "pick-representation",
+      "lean_fragment": "noncomputable def embeddablePickValue (a b : ℝ) (μ : Measure ℝ) (x : ℝ) : ℝ :=\n  a + b * x + ∫ t, (t * x - 1) / (t + x) ∂μ\n\n/-- The resolvent kernel in Remark 2.9. -/\nnoncomputable def embeddablePickKernel {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (t : ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n  t • 1 - (1 + t ^ 2) • (A + t • 1)⁻¹\n\n/-- The matrix value in Remark 2.9, integrated entry by entry. -/\nnoncomputable def embeddablePickImage {n : ℕ} (a b : ℝ) (μ : Measure ℝ)\n    (A : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n  a • 1 + b • A + Matrix.of (fun i j => ∫ t, embeddablePickKernel A t i j ∂μ)\n\n/-- Johnson, Mondal and Tsatsomeros, arXiv:2609.06298v1, Table 2, row 13.\nThe shifted determinant condition says that the spectrum avoids the nonpositive real axis. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a b : ℝ) (μ : Measure ℝ), 0 ≤ b → μ Set.univ ≠ ⊤ →\n    (∀ᵐ t ∂μ, 0 < t) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The positivity condition is $f(x)>0$ for every real $x>0$.",
+      "id": "positive-axis",
+      "lean_fragment": "(∀ x : ℝ, 0 < x → 0 < embeddablePickValue a b μ x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The spectral condition is equivalent to $\\det(A+tI)\\ne0$ for every real $t\\ge0$.",
+      "id": "spectral-domain",
+      "lean_fragment": "(∀ t : ℝ, 0 ≤ t → IsUnit (A + t • 1).det) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix value is given by Remark 2.9,\n$$\nf[A]=aI+bA+\\int_{(0,\\infty)}\\bigl[tI-(1+t^2)(A+tI)^{-1}\\bigr]\\,d\\mu(t).\n$$",
+      "id": "matrix-functional-calculus",
+      "lean_fragment": "noncomputable def embeddablePickKernel {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (t : ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n  t • 1 - (1 + t ^ 2) • (A + t • 1)⁻¹\n\n/-- The matrix value in Remark 2.9, integrated entry by entry. -/\nnoncomputable def embeddablePickImage {n : ℕ} (a b : ℝ) (μ : Measure ℝ)\n    (A : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n  a • 1 + b • A + Matrix.of (fun i j => ∫ t, embeddablePickKernel A t i j ∂μ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $A$ is embeddable and that its complex spectrum lies in $D=mathbb C\\setminus(-\\infty,0]$. For every Pick function $f$ on $D$ that is positive on $(0,\\infty)$, must the matrix value $f[A]$ also be embeddable?",
+      "id": "preservation-proposition",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (a b : ℝ) (μ : Measure ℝ), 0 ≤ b → μ Set.univ ≠ ⊤ →\n    (∀ᵐ t ∂μ, 0 < t) →\n    (∀ x : ℝ, 0 < x → 0 < embeddablePickValue a b μ x) →\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), EmbeddablePickMatrix A →\n      (∀ t : ℝ, 0 ≤ t → IsUnit (A + t • 1).det) →\n      EmbeddablePickMatrix (embeddablePickImage a b μ A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-24ede86f733f769716fa0bf58ac086246954989b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition gives the positive-axis and spectral hypotheses explicitly and represents the full finite-measure calculus using a Bochner integral for each matrix entry.",
+      "credit": "Charles R. Johnson, Samir Mondal, and Michael J. Tsatsomeros list the question as open in arXiv:2609.06298v1, Table 2, p. 22. Remark 3.28 credits Kingman for the generator characterization. The TrureTuring contributors provide the four-state counterexample.",
+      "motivation": "Embeddable stochastic matrices are time-one transition matrices for continuous-time Markov chains. Table 2 asks how far preservation under fractional powers extends to positive Pick functions.",
+      "statement": "Let $A$ be a real square row-stochastic matrix, so its entries are nonnegative and each row sums to $1$. Call $A$ embeddable if it is nonsingular and $A=exp(B)$ for a real matrix $B$ whose off-diagonal entries are nonnegative and whose row sums are zero.\n\nSuppose that $A$ is embeddable and that its complex spectrum lies in $D=mathbb C\\setminus(-\\infty,0]$. For every Pick function $f$ on $D$ that is positive on $(0,\\infty)$, must the matrix value $f[A]$ also be embeddable?",
+      "title": "Preservation of embeddable stochastic matrices by Pick functions"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确列出正轴取值条件和谱条件，并用逐矩阵元的 Bochner 积分表达一般有限测度的函数演算。",
+      "credit": "Charles R. Johnson、Samir Mondal 与 Michael J. Tsatsomeros 在 arXiv:2609.06298v1 第 22 页表 2 将本题列为开放问题。第 17 页注记 3.28 将生成元刻画归于 Kingman。四状态反例来自 TrureTuring 贡献者。",
+      "motivation": "可嵌入随机矩阵是连续时间马尔可夫链的单位时间转移矩阵。原文表 2 询问分数次幂的保闭性可在多大程度上推广到正值 Pick 函数。",
+      "statement": "设 $A$ 是实方阵，所有矩阵元非负且每行之和为 $1$，即 $A$ 是行随机矩阵。若 $A$ 非奇异，且存在实矩阵 $B$ 使得 $A=\\exp(B)$，其中 $B$ 的非对角元非负、每行之和为零，则称 $A$ 可嵌入。\n\n设 $A$ 可嵌入且其复谱包含于 $D=\\mathbb C\\setminus(-\\infty,0]$。对每个定义在 $D$ 上且在 $(0,\\infty)$ 上取正值的 Pick 函数 $f$，矩阵函数值 $f[A]$ 是否也可嵌入？",
+      "title": "Pick 函数是否保持随机矩阵的可嵌入性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-100556-8228-EmbeddableStochasticPickPreservation",
+  "review_scope": {
+    "boundary_cases": "At n=0 the only matrix fulfills the input and output predicates. The shifted determinant includes t=0. The positive-axis test uses x>0 and the measure assigns no mass to the endpoint t=0.",
+    "correspondence": {
+      "conclusion": "Every admissible input and function yield an embeddable image, with the same stochastic and generator conditions as for the input matrix. The frozen proposition records the affirmative direction of the authors’ question.",
+      "correspondence": "At z=i the scalar kernel is i, so the represented measure has finite total mass. Real shifted unit determinants express spectral avoidance of the cut. The resolvent kernel is integrated entry by entry.",
+      "definitions": "Remark 3.28 gives the real generator definition of embeddability. Definition 2.7, Lemma 2.8 and Remark 2.9 provide the slit-domain Pick class and its scalar and matrix integral formulas.",
+      "hypotheses": "The matrix is real and square, is embeddable, and has complex spectrum in the Pick domain. The represented Pick function has a finite nonnegative measure concentrated on the positive axis and takes strictly positive values there.",
+      "reviewer": "site-review-mXOVhksV4bXlVYDHVoQtdPYF19P3Bt7SU8LiC5sDy_o",
+      "scope": "This target covers Table 2 row 13. Row 7 concerns semipositivity, row 12 concerns strong infinite divisibility, and the question after Observation 3.33 concerns nonnegativity of Schur complements.",
+      "source_statement": "Johnson, Mondal, and Tsatsomeros ask the general Pick preservation question in §1, p. 2, and list embeddable stochastic matrices as row 13 of Table 2, p. 22, with the Pick column marked Open."
+    },
+    "dependencies": "The target uses the matrix exponential, the nonsingular matrix inverse, and the real Bochner integral from Mathlib. The correspondence invokes the finite-measure representation and functional calculus in Lemma 2.8 and Remark 2.9.",
+    "domains": "The quantifiers range over real square matrices on Fin n for every natural n, real a and nonnegative b, and Borel measures on ℝ concentrated on (0,∞) with finite mass.",
+    "nonvacuity": "The identity matrix and f(z)=z satisfy the premises. A time-one exponential of the four-state absorbing generator with f(z)=2z/(1+z) also satisfies the premises and exhibits failure of preservation.",
+    "preparer": "site-publication-24ede86f733f769716fa0bf58ac086246954989b",
+    "reviewer": "site-review-mXOVhksV4bXlVYDHVoQtdPYF19P3Bt7SU8LiC5sDy_o",
+    "source_sha256": "2e787ddc676ed40c7a4bee28a883cd9958f6294e206949c6881de91bb17bbc25",
+    "target_digest": "51521d32f24746dcfebd17770bf59bafa7c55b0e978caba952a3dda740b951a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles R. Johnson",
+      "Samir Mondal",
+      "Michael J. Tsatsomeros"
+    ],
+    "locator": "Conclusion, Table 2, row 13 and table note, p. 22. See §1, p. 2 for the general Pick preservation question, §2.3, Definition 2.7, Lemma 2.8 and Remark 2.9, p. 7 for the calculus, and §3.1.4, Remark 3.28, p. 17 for embeddability.",
+    "path": "README.md",
+    "prior_credit": "Johnson, Mondal, and Tsatsomeros list this preservation question as open in the fixed preprint. Their Remark 3.28 credits Kingman for the generator characterization. TrureTuring contributors provide a counterexample using a four-state Markov generator and the Pick function f(z)=2z/(1+z), with f(1)=1. The (1,4) entry of f[A] is negative. The cited Lean declaration refutes the restriction to upper-triangular inputs with positive diagonal and finite atomic measures, which provides a counterexample to the general claim.",
+    "revision": "24ede86f733f769716fa0bf58ac086246954989b",
+    "sha256": "2e787ddc676ed40c7a4bee28a883cd9958f6294e206949c6881de91bb17bbc25"
+  },
+  "source_digest": "2e787ddc676ed40c7a4bee28a883cd9958f6294e206949c6881de91bb17bbc25",
+  "sources": {
+    "README.md": {
+      "sha256": "2e787ddc676ed40c7a4bee28a883cd9958f6294e206949c6881de91bb17bbc25"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Normed.Algebra.MatrixExponential\nimport Mathlib.LinearAlgebra.Matrix.NonsingularInverse\nimport Mathlib.MeasureTheory.Integral.Bochner.Basic\n\nopen Matrix MeasureTheory\nopen scoped BigOperators\n\n/-- Remark 3.28. A nonsingular row-stochastic matrix with a real Markov generator. -/\ndef EmbeddablePickMatrix {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ((∀ i j, 0 ≤ A i j) ∧ ∀ i, ∑ j, A i j = 1) ∧ IsUnit A.det ∧\n    ∃ B : Matrix (Fin n) (Fin n) ℝ,\n      (∀ i j, i ≠ j → 0 ≤ B i j) ∧\n      (∀ i, ∑ j, B i j = 0) ∧ NormedSpace.exp B = A\n\n/-- The scalar kernel in Lemma 2.8, evaluated on the positive real axis. -/\nnoncomputable def embeddablePickValue (a b : ℝ) (μ : Measure ℝ) (x : ℝ) : ℝ :=\n  a + b * x + ∫ t, (t * x - 1) / (t + x) ∂μ\n\n/-- The resolvent kernel in Remark 2.9. -/\nnoncomputable def embeddablePickKernel {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (t : ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n  t • 1 - (1 + t ^ 2) • (A + t • 1)⁻¹\n\n/-- The matrix value in Remark 2.9, integrated entry by entry. -/\nnoncomputable def embeddablePickImage {n : ℕ} (a b : ℝ) (μ : Measure ℝ)\n    (A : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n  a • 1 + b • A + Matrix.of (fun i j => ∫ t, embeddablePickKernel A t i j ∂μ)\n\n/-- Johnson, Mondal and Tsatsomeros, arXiv:2609.06298v1, Table 2, row 13.\nThe shifted determinant condition says that the spectrum avoids the nonpositive real axis. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a b : ℝ) (μ : Measure ℝ), 0 ≤ b → μ Set.univ ≠ ⊤ →\n    (∀ᵐ t ∂μ, 0 < t) →\n    (∀ x : ℝ, 0 < x → 0 < embeddablePickValue a b μ x) →\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), EmbeddablePickMatrix A →\n      (∀ t : ℝ, 0 ≤ t → IsUnit (A + t • 1).det) →\n      EmbeddablePickMatrix (embeddablePickImage a b μ A)\n",
+    "state": "preparing",
+    "target_digest": "51521d32f24746dcfebd17770bf59bafa7c55b0e978caba952a3dda740b951a5"
+  },
+  "target_id": "proposition"
+}

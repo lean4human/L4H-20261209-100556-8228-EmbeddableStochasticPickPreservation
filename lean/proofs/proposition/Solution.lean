@@ -47,7 +47,10 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
   have hshift (s : ℝ) (hs : 0 ≤ s) : IsUnit (A + s • (1 : Matrix (Fin n) (Fin n) ℝ)).det := by
     have hupper : (A + s • (1 : Matrix (Fin n) (Fin n) ℝ)).IsUpperTriangular := by
       intro i j hij
-      simp [Matrix.add_apply, Matrix.smul_apply, htri i j hij, Matrix.one_apply_ne (ne_of_gt hij)]
+      change j < i at hij
+      have hne : i ≠ j := ne_of_gt hij
+      have hone : (1 : Matrix (Fin n) (Fin n) ℝ) i j = 0 := Matrix.one_apply_ne hne
+      simp only [Matrix.add_apply, Matrix.smul_apply, htri i j hij, hone, smul_zero, add_zero]
     rw [Matrix.det_of_isUpperTriangular hupper]
     apply isUnit_iff_ne_zero.mpr
     apply Finset.prod_ne_zero_iff.mpr
